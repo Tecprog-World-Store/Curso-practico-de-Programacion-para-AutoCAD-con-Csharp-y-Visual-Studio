@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>TW.AutoCAD.Core</AssemblyName>
+    <RootNamespace>TW.AutoCAD.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+*.log
+dist/*.dll
+dist/*.pdb
+dist/*.zip
+
+# NO ignorar src/logo-tecprog-world.png

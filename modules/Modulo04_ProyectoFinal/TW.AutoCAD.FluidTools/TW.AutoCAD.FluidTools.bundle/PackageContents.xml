@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="1.0"
+    AutodeskProduct="AutoCAD"
+    Name="TW AutoCAD FluidTools"
+    AppVersion="0.1.0"
+    ProductCode="{3C1F723E-74AD-47C0-94FC-3E531A870001}"
+    UpgradeCode="{3C1F723E-74AD-47C0-94FC-3E531A870002}">
+  <CompanyDetails
+      Name="Tecprog World E.I.R.L."
+      Email="grupotecprog@gmail.com" />
+  <Components>
+    <RuntimeRequirements
+        OS="Win64"
+        Platform="AutoCAD*"
+        SeriesMin="R25.1"
+        SeriesMax="R25.1" />
+    <ComponentEntry
+        AppName="TW AutoCAD FluidTools"
+        ModuleName="./Contents/Windows/TW.AutoCAD.FluidTools.dll"
+        AppDescription="Herramientas didácticas CAD e hidráulicas."
+        LoadOnAutoCADStartup="True" />
+  </Components>
+</ApplicationPackage>

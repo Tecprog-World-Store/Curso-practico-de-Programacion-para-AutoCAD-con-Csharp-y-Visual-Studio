@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AutoCADDir Condition="'$(AutoCADDir)' == ''">$(AUTOCAD_DIR)</AutoCADDir>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(AutoCADDir)' != ''">
+    <Reference Include="AcCoreMgd">
+      <HintPath>$(AutoCADDir)\AcCoreMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AcDbMgd">
+      <HintPath>$(AutoCADDir)\AcDbMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AcMgd">
+      <HintPath>$(AutoCADDir)\AcMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckAutoCADReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(AutoCADDir)' == ''"
+           Text="Defina AUTOCAD_DIR o AutoCADDir con la carpeta que contiene AcCoreMgd.dll, AcDbMgd.dll y AcMgd.dll." />
+    <Error Condition="!Exists('$(AutoCADDir)\AcCoreMgd.dll')"
+           Text="No se encontró AcCoreMgd.dll en $(AutoCADDir)." />
+    <Error Condition="!Exists('$(AutoCADDir)\AcDbMgd.dll')"
+           Text="No se encontró AcDbMgd.dll en $(AutoCADDir)." />
+    <Error Condition="!Exists('$(AutoCADDir)\AcMgd.dll')"
+           Text="No se encontró AcMgd.dll en $(AutoCADDir)." />
+  </Target>
+
+  <PropertyGroup>
+    <AssemblyName>TW.AutoCAD.Mod02</AssemblyName>
+    <RootNamespace>TW_AutoCAD_Mod02</RootNamespace>
+  </PropertyGroup>
+</Project>
